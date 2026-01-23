@@ -3,16 +3,16 @@
     "reportVersion" : "2.8"
   },
   "run" : {
-    "version" : "2025.11.01-3385b9f-licensed",
-    "creationTimestamp" : "2025-11-13T00:22:54.694Z",
+    "version" : "2026.01.01-c73dc7d-licensed",
+    "creationTimestamp" : "2026-01-23T12:15:30.878Z",
     "command" : "dcover coverage-reports --exclude-modules=proguard-app",
-    "totalTime" : 47.164,
-    "environmentDetectionTime" : 19.019,
+    "totalTime" : 45.554,
+    "environmentDetectionTime" : 18.508,
     "indexingTime" : 0.0,
     "entryPointsTime" : 0.0,
     "generationTime" : 0.0,
-    "timeToFirstTest" : 47.163,
-    "timeToLastTest" : 47.163,
+    "timeToFirstTest" : 45.554,
+    "timeToLastTest" : 45.554,
     "indexQueryTime" : 0.0,
     "verificationTime" : 0.0,
     "validationTime" : 0.0

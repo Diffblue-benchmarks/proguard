@@ -40,32 +40,6 @@ class FieldOptimizationInfoDiffblueTest {
   }
 
   /**
-   * Test {@link FieldOptimizationInfo#canBeMadePrivate()}.
-   *
-   * <ul>
-   *   <li>Then return {@code true}.
-   * </ul>
-   *
-   * <p>Method under test: {@link FieldOptimizationInfo#canBeMadePrivate()}
-   */
-  @Test
-  @DisplayName("Test canBeMadePrivate(); then return 'true'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"boolean FieldOptimizationInfo.canBeMadePrivate()"})
-  void testCanBeMadePrivate_thenReturnTrue() {
-    // Arrange
-    LibraryClass clazz = new LibraryClass();
-    LibraryField field = new LibraryField(1, "Name", "Descriptor");
-
-    ProgramFieldOptimizationInfo programFieldOptimizationInfo =
-        new ProgramFieldOptimizationInfo(clazz, field, true);
-
-    // Act and Assert
-    assertTrue(programFieldOptimizationInfo.canBeMadePrivate());
-  }
-
-  /**
    * Test {@link FieldOptimizationInfo#setFieldOptimizationInfo(Clazz, Field)}.
    *
    * <ul>

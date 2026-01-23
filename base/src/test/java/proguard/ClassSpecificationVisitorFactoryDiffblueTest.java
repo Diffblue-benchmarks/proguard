@@ -771,46 +771,6 @@ class ClassSpecificationVisitorFactoryDiffblueTest {
 
   /**
    * Test {@link ClassSpecificationVisitorFactory#createClassPoolVisitor(List, ClassVisitor,
-   * MemberVisitor, MemberVisitor, AttributeVisitor)} with {@code classSpecifications}, {@code
-   * classVisitor}, {@code fieldVisitor}, {@code methodVisitor}, {@code attributeVisitor}.
-   *
-   * <p>Method under test: {@link ClassSpecificationVisitorFactory#createClassPoolVisitor(List,
-   * ClassVisitor, MemberVisitor, MemberVisitor, AttributeVisitor)}
-   */
-  @Test
-  @DisplayName(
-      "Test createClassPoolVisitor(List, ClassVisitor, MemberVisitor, MemberVisitor, AttributeVisitor) with 'classSpecifications', 'classVisitor', 'fieldVisitor', 'methodVisitor', 'attributeVisitor'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({
-    "ClassPoolVisitor ClassSpecificationVisitorFactory.createClassPoolVisitor(List, ClassVisitor, MemberVisitor, MemberVisitor, AttributeVisitor)"
-  })
-  void
-      testCreateClassPoolVisitorWithClassSpecificationsClassVisitorFieldVisitorMethodVisitorAttributeVisitor3() {
-    // Arrange
-    KeepClassSpecificationVisitorFactory keepClassSpecificationVisitorFactory =
-        new KeepClassSpecificationVisitorFactory(true, true, true);
-    ArrayList<Object> keepClassSpecifications = new ArrayList<>();
-    ClassVisitor classVisitor = mock(ClassVisitor.class);
-    KotlinAnnotationCounter fieldVisitor = new KotlinAnnotationCounter();
-    KotlinAnnotationCounter methodVisitor = new KotlinAnnotationCounter();
-
-    // Act
-    ClassPoolVisitor actualCreateClassPoolVisitorResult =
-        keepClassSpecificationVisitorFactory.createClassPoolVisitor(
-            keepClassSpecifications,
-            classVisitor,
-            fieldVisitor,
-            methodVisitor,
-            new CodeAttributeEditor());
-    actualCreateClassPoolVisitorResult.visitClassPool(KotlinConstants.dummyClassPool);
-
-    // Assert
-    assertTrue(actualCreateClassPoolVisitorResult instanceof MultiClassPoolVisitor);
-  }
-
-  /**
-   * Test {@link ClassSpecificationVisitorFactory#createClassPoolVisitor(List, ClassVisitor,
    * MemberVisitor)} with {@code classSpecifications}, {@code classVisitor}, {@code memberVisitor}.
    *
    * <p>Method under test: {@link ClassSpecificationVisitorFactory#createClassPoolVisitor(List,

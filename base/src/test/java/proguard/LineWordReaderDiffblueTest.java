@@ -9,6 +9,8 @@ import java.io.File;
 import java.io.IOException;
 import java.io.LineNumberReader;
 import java.io.StringReader;
+import java.net.URL;
+import java.nio.file.Paths;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -31,7 +33,7 @@ class LineWordReaderDiffblueTest {
   @ManagedByDiffblue
   @MethodsUnderTest({
     "void LineWordReader.<init>(LineNumberReader, String, File)",
-    "void LineWordReader.<init>(LineNumberReader, String, java.net.URL)"
+    "void LineWordReader.<init>(LineNumberReader, String, URL)"
   })
   void testNewLineWordReader_whenStd_out_thenReturnBaseURLIsNull() throws IOException {
     // Arrange

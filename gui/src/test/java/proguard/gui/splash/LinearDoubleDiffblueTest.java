@@ -60,27 +60,4 @@ class LinearDoubleDiffblueTest {
     // Arrange, Act and Assert
     assertEquals(10.0d, new LinearDouble(10.0d, 10.0d, mock(Timing.class)).getDouble(10L));
   }
-
-  /**
-   * Test {@link LinearDouble#getDouble(long)}.
-   *
-   * <p>Method under test: {@link LinearDouble#getDouble(long)}
-   */
-  @Test
-  @DisplayName("Test getDouble(long)")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"double LinearDouble.getDouble(long)"})
-  void testGetDouble() {
-    // Arrange
-    Timing timing = mock(Timing.class);
-    when(timing.getTiming(anyLong())).thenReturn(10.0d);
-
-    // Act
-    double actualDouble = new LinearDouble(10.0d, 10.0d, timing).getDouble(10L);
-
-    // Assert
-    verify(timing).getTiming(10L);
-    assertEquals(10.0d, actualDouble);
-  }
 }

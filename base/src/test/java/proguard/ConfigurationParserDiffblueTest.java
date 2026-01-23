@@ -117,7 +117,7 @@ class ConfigurationParserDiffblueTest {
       throws IOException, ParseException {
     // Arrange
     URL url =
-        Paths.get(System.getProperty("java.io.tmpdir"), "2025_11_13_00_48_37_22549")
+        Paths.get(System.getProperty("java.io.tmpdir"), "2026_01_23_12_41_04_22624")
             .toUri()
             .toURL();
     ConfigurationParser configurationParser = new ConfigurationParser(url, new Properties());
@@ -147,7 +147,7 @@ class ConfigurationParserDiffblueTest {
       throws IOException, ParseException {
     // Arrange
     URL url =
-        Paths.get(System.getProperty("java.io.tmpdir"), "2025_11_13_00_48_37_22549")
+        Paths.get(System.getProperty("java.io.tmpdir"), "2026_01_23_12_41_04_22624")
             .toUri()
             .toURL();
     ConfigurationParser configurationParser = new ConfigurationParser(url, new Properties());

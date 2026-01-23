@@ -22,19 +22,4 @@ class SineTimingDiffblueTest {
     // Arrange, Act and Assert
     assertEquals(0.4999999999999951d, new SineTiming(1L, 1L).getTiming(10L));
   }
-
-  /**
-   * Test {@link SineTiming#getTiming(long)}.
-   *
-   * <p>Method under test: {@link SineTiming#getTiming(long)}
-   */
-  @Test
-  @DisplayName("Test getTiming(long)")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"double SineTiming.getTiming(long)"})
-  void testGetTiming() {
-    // Arrange, Act and Assert
-    assertEquals(0.4999999999999951d, new SineTiming(1L, 1L).getTiming(10L));
-  }
 }

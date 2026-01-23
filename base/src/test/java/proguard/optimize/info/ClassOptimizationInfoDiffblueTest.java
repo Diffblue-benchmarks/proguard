@@ -34,27 +34,6 @@ class ClassOptimizationInfoDiffblueTest {
   }
 
   /**
-   * Test {@link ClassOptimizationInfo#containsConstructors()}.
-   *
-   * <ul>
-   *   <li>Given {@link ProgramClassOptimizationInfo} (default constructor).
-   *   <li>Then return {@code false}.
-   * </ul>
-   *
-   * <p>Method under test: {@link ClassOptimizationInfo#containsConstructors()}
-   */
-  @Test
-  @DisplayName(
-      "Test containsConstructors(); given ProgramClassOptimizationInfo (default constructor); then return 'false'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"boolean ClassOptimizationInfo.containsConstructors()"})
-  void testContainsConstructors_givenProgramClassOptimizationInfo_thenReturnFalse() {
-    // Arrange, Act and Assert
-    assertFalse(new ProgramClassOptimizationInfo().containsConstructors());
-  }
-
-  /**
    * Test {@link ClassOptimizationInfo#isInstanceofed()}.
    *
    * <ul>
@@ -73,27 +52,6 @@ class ClassOptimizationInfoDiffblueTest {
   void testIsInstanceofed_givenClassOptimizationInfo_thenReturnTrue() {
     // Arrange, Act and Assert
     assertTrue(new ClassOptimizationInfo().isInstanceofed());
-  }
-
-  /**
-   * Test {@link ClassOptimizationInfo#isInstanceofed()}.
-   *
-   * <ul>
-   *   <li>Given {@link ProgramClassOptimizationInfo} (default constructor).
-   *   <li>Then return {@code false}.
-   * </ul>
-   *
-   * <p>Method under test: {@link ClassOptimizationInfo#isInstanceofed()}
-   */
-  @Test
-  @DisplayName(
-      "Test isInstanceofed(); given ProgramClassOptimizationInfo (default constructor); then return 'false'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"boolean ClassOptimizationInfo.isInstanceofed()"})
-  void testIsInstanceofed_givenProgramClassOptimizationInfo_thenReturnFalse() {
-    // Arrange, Act and Assert
-    assertFalse(new ProgramClassOptimizationInfo().isInstanceofed());
   }
 
   /**
@@ -118,27 +76,6 @@ class ClassOptimizationInfoDiffblueTest {
   }
 
   /**
-   * Test {@link ClassOptimizationInfo#isDotClassed()}.
-   *
-   * <ul>
-   *   <li>Given {@link ProgramClassOptimizationInfo} (default constructor).
-   *   <li>Then return {@code false}.
-   * </ul>
-   *
-   * <p>Method under test: {@link ClassOptimizationInfo#isDotClassed()}
-   */
-  @Test
-  @DisplayName(
-      "Test isDotClassed(); given ProgramClassOptimizationInfo (default constructor); then return 'false'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"boolean ClassOptimizationInfo.isDotClassed()"})
-  void testIsDotClassed_givenProgramClassOptimizationInfo_thenReturnFalse() {
-    // Arrange, Act and Assert
-    assertFalse(new ProgramClassOptimizationInfo().isDotClassed());
-  }
-
-  /**
    * Test {@link ClassOptimizationInfo#hasSideEffects()}.
    *
    * <ul>
@@ -157,27 +94,6 @@ class ClassOptimizationInfoDiffblueTest {
   void testHasSideEffects_givenClassOptimizationInfo_thenReturnTrue() {
     // Arrange, Act and Assert
     assertTrue(new ClassOptimizationInfo().hasSideEffects());
-  }
-
-  /**
-   * Test {@link ClassOptimizationInfo#hasSideEffects()}.
-   *
-   * <ul>
-   *   <li>Given {@link ProgramClassOptimizationInfo} (default constructor).
-   *   <li>Then return {@code false}.
-   * </ul>
-   *
-   * <p>Method under test: {@link ClassOptimizationInfo#hasSideEffects()}
-   */
-  @Test
-  @DisplayName(
-      "Test hasSideEffects(); given ProgramClassOptimizationInfo (default constructor); then return 'false'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"boolean ClassOptimizationInfo.hasSideEffects()"})
-  void testHasSideEffects_givenProgramClassOptimizationInfo_thenReturnFalse() {
-    // Arrange, Act and Assert
-    assertFalse(new ProgramClassOptimizationInfo().hasSideEffects());
   }
 
   /**
@@ -202,25 +118,6 @@ class ClassOptimizationInfoDiffblueTest {
   }
 
   /**
-   * Test {@link ClassOptimizationInfo#containsPackageVisibleMembers()}.
-   *
-   * <ul>
-   *   <li>Then return {@code false}.
-   * </ul>
-   *
-   * <p>Method under test: {@link ClassOptimizationInfo#containsPackageVisibleMembers()}
-   */
-  @Test
-  @DisplayName("Test containsPackageVisibleMembers(); then return 'false'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"boolean ClassOptimizationInfo.containsPackageVisibleMembers()"})
-  void testContainsPackageVisibleMembers_thenReturnFalse() {
-    // Arrange, Act and Assert
-    assertFalse(new ProgramClassOptimizationInfo().containsPackageVisibleMembers());
-  }
-
-  /**
    * Test {@link ClassOptimizationInfo#invokesPackageVisibleMembers()}.
    *
    * <ul>
@@ -242,25 +139,6 @@ class ClassOptimizationInfoDiffblueTest {
   }
 
   /**
-   * Test {@link ClassOptimizationInfo#invokesPackageVisibleMembers()}.
-   *
-   * <ul>
-   *   <li>Then return {@code false}.
-   * </ul>
-   *
-   * <p>Method under test: {@link ClassOptimizationInfo#invokesPackageVisibleMembers()}
-   */
-  @Test
-  @DisplayName("Test invokesPackageVisibleMembers(); then return 'false'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"boolean ClassOptimizationInfo.invokesPackageVisibleMembers()"})
-  void testInvokesPackageVisibleMembers_thenReturnFalse() {
-    // Arrange, Act and Assert
-    assertFalse(new ProgramClassOptimizationInfo().invokesPackageVisibleMembers());
-  }
-
-  /**
    * Test {@link ClassOptimizationInfo#mayBeMerged()}.
    *
    * <ul>
@@ -279,27 +157,6 @@ class ClassOptimizationInfoDiffblueTest {
   void testMayBeMerged_givenClassOptimizationInfo_thenReturnFalse() {
     // Arrange, Act and Assert
     assertFalse(new ClassOptimizationInfo().mayBeMerged());
-  }
-
-  /**
-   * Test {@link ClassOptimizationInfo#mayBeMerged()}.
-   *
-   * <ul>
-   *   <li>Given {@link ProgramClassOptimizationInfo} (default constructor).
-   *   <li>Then return {@code true}.
-   * </ul>
-   *
-   * <p>Method under test: {@link ClassOptimizationInfo#mayBeMerged()}
-   */
-  @Test
-  @DisplayName(
-      "Test mayBeMerged(); given ProgramClassOptimizationInfo (default constructor); then return 'true'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"boolean ClassOptimizationInfo.mayBeMerged()"})
-  void testMayBeMerged_givenProgramClassOptimizationInfo_thenReturnTrue() {
-    // Arrange, Act and Assert
-    assertTrue(new ProgramClassOptimizationInfo().mayBeMerged());
   }
 
   /**

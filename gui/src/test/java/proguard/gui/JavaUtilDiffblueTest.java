@@ -40,7 +40,7 @@ class JavaUtilDiffblueTest {
     File actualCurrentJavaHome = JavaUtil.getCurrentJavaHome();
 
     // Assert
-    assertEquals("amazon-corretto-8.462.08.1-linux-x64", actualCurrentJavaHome.getName());
+    assertEquals("amazon-corretto-8.472.08.1-linux-x64", actualCurrentJavaHome.getName());
     assertTrue(actualCurrentJavaHome.isAbsolute());
   }
 

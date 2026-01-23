@@ -100,35 +100,4 @@ class InfluenceFixpointVisitorDiffblueTest {
     // Assert that nothing has changed
     assertEquals(0, classPool.size());
   }
-
-  /**
-   * Test {@link InfluenceFixpointVisitor#visitClassPool(ClassPool)}.
-   *
-   * <ul>
-   *   <li>When {@link ClassPool} {@link ClassPool#classesAccept(ClassVisitor)} does nothing.
-   *   <li>Then calls {@link ClassPool#classesAccept(ClassVisitor)}.
-   * </ul>
-   *
-   * <p>Method under test: {@link InfluenceFixpointVisitor#visitClassPool(ClassPool)}
-   */
-  @Test
-  @DisplayName(
-      "Test visitClassPool(ClassPool); when ClassPool classesAccept(ClassVisitor) does nothing; then calls classesAccept(ClassVisitor)")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"void InfluenceFixpointVisitor.visitClassPool(ClassPool)"})
-  void testVisitClassPool_whenClassPoolClassesAcceptDoesNothing_thenCallsClassesAccept() {
-    // Arrange
-    InfluenceFixpointVisitor influenceFixpointVisitor =
-        new InfluenceFixpointVisitor(mock(MemberVisitorFactory.class));
-
-    ClassPool classPool = mock(ClassPool.class);
-    doNothing().when(classPool).classesAccept(Mockito.<ClassVisitor>any());
-
-    // Act
-    influenceFixpointVisitor.visitClassPool(classPool);
-
-    // Assert
-    verify(classPool, atLeast(1)).classesAccept(Mockito.<ClassVisitor>any());
-  }
 }

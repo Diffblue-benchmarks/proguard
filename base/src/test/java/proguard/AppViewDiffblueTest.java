@@ -8,7 +8,10 @@ import com.diffblue.cover.annotations.MethodsUnderTest;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import proguard.classfile.ClassPool;
+import proguard.classfile.kotlin.KotlinConstants;
 import proguard.io.ExtraDataEntryNameMap;
+import proguard.resources.file.ResourceFilePool;
 
 class AppViewDiffblueTest {
   /**
@@ -21,7 +24,7 @@ class AppViewDiffblueTest {
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"void AppView.<init>()"})
-  void testNewAppView() {
+  void testNewAppView2() {
     // Arrange and Act
     AppView actualAppView = new AppView();
 

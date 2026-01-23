@@ -31,6 +31,7 @@ import proguard.evaluation.value.ParticularDoubleValue;
 import proguard.evaluation.value.ParticularFloatValue;
 import proguard.evaluation.value.ParticularIntegerValue;
 import proguard.evaluation.value.ReferenceValue;
+import proguard.evaluation.value.TopValue;
 import proguard.evaluation.value.UnknownDoubleValue;
 import proguard.evaluation.value.UnknownReferenceValue;
 import proguard.evaluation.value.Value;

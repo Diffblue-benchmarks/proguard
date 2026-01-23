@@ -27,26 +27,4 @@ class SawToothTimingDiffblueTest {
     // Arrange, Act and Assert
     assertEquals(0.0d, new SawToothTiming(1L, 1L).getTiming(10L));
   }
-
-  /**
-   * Test {@link SawToothTiming#getTiming(long)}.
-   *
-   * <ul>
-   *   <li>Given {@link SawToothTiming#SawToothTiming(long, long)} with period is one and phase is
-   *       one.
-   *   <li>Then return zero.
-   * </ul>
-   *
-   * <p>Method under test: {@link SawToothTiming#getTiming(long)}
-   */
-  @Test
-  @DisplayName(
-      "Test getTiming(long); given SawToothTiming(long, long) with period is one and phase is one; then return zero")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"double SawToothTiming.getTiming(long)"})
-  void testGetTiming_givenSawToothTimingWithPeriodIsOneAndPhaseIsOne_thenReturnZero() {
-    // Arrange, Act and Assert
-    assertEquals(0.0d, new SawToothTiming(1L, 1L).getTiming(10L));
-  }
 }

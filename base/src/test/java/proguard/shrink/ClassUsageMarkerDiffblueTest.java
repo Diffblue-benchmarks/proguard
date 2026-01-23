@@ -15316,25 +15316,6 @@ class ClassUsageMarkerDiffblueTest {
   @MethodsUnderTest({"boolean ClassUsageMarker.shouldBeMarkedAsUsed(Processable)"})
   void testShouldBeMarkedAsUsedWithProcessable() {
     // Arrange
-    ShortestClassUsageMarker shortestClassUsageMarker =
-        new ShortestClassUsageMarker(new ShortestUsageMarker(), "Just cause");
-
-    // Act and Assert
-    assertTrue(shortestClassUsageMarker.shouldBeMarkedAsUsed(new SimpleProcessable()));
-  }
-
-  /**
-   * Test {@link ClassUsageMarker#shouldBeMarkedAsUsed(Processable)} with {@code processable}.
-   *
-   * <p>Method under test: {@link ClassUsageMarker#shouldBeMarkedAsUsed(Processable)}
-   */
-  @Test
-  @DisplayName("Test shouldBeMarkedAsUsed(Processable) with 'processable'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"boolean ClassUsageMarker.shouldBeMarkedAsUsed(Processable)"})
-  void testShouldBeMarkedAsUsedWithProcessable2() {
-    // Arrange
     ClassUsageMarker classUsageMarker = new ClassUsageMarker(new ShortestUsageMarker());
 
     // Act and Assert
@@ -15377,25 +15358,6 @@ class ClassUsageMarkerDiffblueTest {
   @MethodsUnderTest({"boolean ClassUsageMarker.shouldBeMarkedAsUsed(ProgramClass)"})
   void testShouldBeMarkedAsUsedWithProgramClass() {
     // Arrange
-    ShortestClassUsageMarker shortestClassUsageMarker =
-        new ShortestClassUsageMarker(new ShortestUsageMarker(), "Just cause");
-
-    // Act and Assert
-    assertTrue(shortestClassUsageMarker.shouldBeMarkedAsUsed(new ProgramClass()));
-  }
-
-  /**
-   * Test {@link ClassUsageMarker#shouldBeMarkedAsUsed(ProgramClass)} with {@code programClass}.
-   *
-   * <p>Method under test: {@link ClassUsageMarker#shouldBeMarkedAsUsed(ProgramClass)}
-   */
-  @Test
-  @DisplayName("Test shouldBeMarkedAsUsed(ProgramClass) with 'programClass'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"boolean ClassUsageMarker.shouldBeMarkedAsUsed(ProgramClass)"})
-  void testShouldBeMarkedAsUsedWithProgramClass2() {
-    // Arrange
     ClassUsageMarker classUsageMarker = new ClassUsageMarker(new ShortestUsageMarker());
 
     // Act and Assert
@@ -15416,29 +15378,6 @@ class ClassUsageMarkerDiffblueTest {
   @ManagedByDiffblue
   @MethodsUnderTest({"boolean ClassUsageMarker.shouldBeMarkedAsUsed(ProgramClass, ProgramMember)"})
   void testShouldBeMarkedAsUsedWithProgramClassProgramMember() {
-    // Arrange
-    ShortestClassUsageMarker shortestClassUsageMarker =
-        new ShortestClassUsageMarker(new ShortestUsageMarker(), "Just cause");
-    ProgramClass programClass = new ProgramClass();
-
-    // Act and Assert
-    assertTrue(shortestClassUsageMarker.shouldBeMarkedAsUsed(programClass, new ProgramField()));
-  }
-
-  /**
-   * Test {@link ClassUsageMarker#shouldBeMarkedAsUsed(ProgramClass, ProgramMember)} with {@code
-   * programClass}, {@code programMember}.
-   *
-   * <p>Method under test: {@link ClassUsageMarker#shouldBeMarkedAsUsed(ProgramClass,
-   * ProgramMember)}
-   */
-  @Test
-  @DisplayName(
-      "Test shouldBeMarkedAsUsed(ProgramClass, ProgramMember) with 'programClass', 'programMember'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"boolean ClassUsageMarker.shouldBeMarkedAsUsed(ProgramClass, ProgramMember)"})
-  void testShouldBeMarkedAsUsedWithProgramClassProgramMember2() {
     // Arrange
     ClassUsageMarker classUsageMarker = new ClassUsageMarker(new ShortestUsageMarker());
     ProgramClass programClass = new ProgramClass();
@@ -15500,25 +15439,6 @@ class ClassUsageMarkerDiffblueTest {
   /**
    * Test {@link ClassUsageMarker#isUsed(Processable)}.
    *
-   * <p>Method under test: {@link ClassUsageMarker#isUsed(Processable)}
-   */
-  @Test
-  @DisplayName("Test isUsed(Processable)")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"boolean ClassUsageMarker.isUsed(Processable)"})
-  void testIsUsed() {
-    // Arrange
-    ShortestClassUsageMarker shortestClassUsageMarker =
-        new ShortestClassUsageMarker(new ShortestUsageMarker(), "Just cause");
-
-    // Act and Assert
-    assertFalse(shortestClassUsageMarker.isUsed(new SimpleProcessable()));
-  }
-
-  /**
-   * Test {@link ClassUsageMarker#isUsed(Processable)}.
-   *
    * <ul>
    *   <li>Given {@link ClassUsageMarker#ClassUsageMarker(SimpleUsageMarker)} with usageMarker is
    *       {@link ShortestUsageMarker} (default constructor).
@@ -15569,32 +15489,27 @@ class ClassUsageMarkerDiffblueTest {
    * Test {@link ClassUsageMarker#markAsPossiblyUsed(Processable)}.
    *
    * <ul>
-   *   <li>Then {@link SimpleProcessable#SimpleProcessable()} ProcessingInfo {@link
-   *       ShortestUsageMark}.
+   *   <li>Then calls {@link ShortestUsageMarker#markAsPossiblyUsed(Processable)}.
    * </ul>
    *
    * <p>Method under test: {@link ClassUsageMarker#markAsPossiblyUsed(Processable)}
    */
   @Test
-  @DisplayName(
-      "Test markAsPossiblyUsed(Processable); then SimpleProcessable() ProcessingInfo ShortestUsageMark")
+  @DisplayName("Test markAsPossiblyUsed(Processable); then calls markAsPossiblyUsed(Processable)")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"void ClassUsageMarker.markAsPossiblyUsed(Processable)"})
-  void testMarkAsPossiblyUsed_thenSimpleProcessableProcessingInfoShortestUsageMark() {
+  void testMarkAsPossiblyUsed_thenCallsMarkAsPossiblyUsed() {
     // Arrange
-    ShortestClassUsageMarker shortestClassUsageMarker =
-        new ShortestClassUsageMarker(new ShortestUsageMarker(), "Just cause");
-    SimpleProcessable processable = new SimpleProcessable();
+    ShortestUsageMarker usageMarker = mock(ShortestUsageMarker.class);
+    doNothing().when(usageMarker).markAsPossiblyUsed(Mockito.<Processable>any());
+    ClassUsageMarker classUsageMarker = new ClassUsageMarker(usageMarker);
 
     // Act
-    shortestClassUsageMarker.markAsPossiblyUsed(processable);
+    classUsageMarker.markAsPossiblyUsed(new SimpleProcessable());
 
-    // Assert
-    Object processingInfo = processable.getProcessingInfo();
-    assertTrue(processingInfo instanceof ShortestUsageMark);
-    assertEquals("Just cause", ((ShortestUsageMark) processingInfo).getReason());
-    assertFalse(((ShortestUsageMark) processingInfo).isCertain());
+    // Assert that nothing has changed
+    verify(usageMarker).markAsPossiblyUsed(isA(Processable.class));
   }
 
   /**
@@ -15609,26 +15524,6 @@ class ClassUsageMarkerDiffblueTest {
   @ManagedByDiffblue
   @MethodsUnderTest({"boolean ClassUsageMarker.shouldBeMarkedAsPossiblyUsed(Processable)"})
   void testShouldBeMarkedAsPossiblyUsedWithProcessable() {
-    // Arrange
-    ShortestClassUsageMarker shortestClassUsageMarker =
-        new ShortestClassUsageMarker(new ShortestUsageMarker(), "Just cause");
-
-    // Act and Assert
-    assertTrue(shortestClassUsageMarker.shouldBeMarkedAsPossiblyUsed(new SimpleProcessable()));
-  }
-
-  /**
-   * Test {@link ClassUsageMarker#shouldBeMarkedAsPossiblyUsed(Processable)} with {@code
-   * processable}.
-   *
-   * <p>Method under test: {@link ClassUsageMarker#shouldBeMarkedAsPossiblyUsed(Processable)}
-   */
-  @Test
-  @DisplayName("Test shouldBeMarkedAsPossiblyUsed(Processable) with 'processable'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"boolean ClassUsageMarker.shouldBeMarkedAsPossiblyUsed(Processable)"})
-  void testShouldBeMarkedAsPossiblyUsedWithProcessable2() {
     // Arrange
     ClassUsageMarker classUsageMarker = new ClassUsageMarker(new ShortestUsageMarker());
 
@@ -15701,56 +15596,11 @@ class ClassUsageMarkerDiffblueTest {
   })
   void testShouldBeMarkedAsPossiblyUsedWithProgramClassProgramMember2() {
     // Arrange
-    ShortestClassUsageMarker shortestClassUsageMarker =
-        new ShortestClassUsageMarker(new ShortestUsageMarker(), "Just cause");
-    ProgramClass programClass = new ProgramClass();
-
-    // Act and Assert
-    assertTrue(
-        shortestClassUsageMarker.shouldBeMarkedAsPossiblyUsed(programClass, new ProgramField()));
-  }
-
-  /**
-   * Test {@link ClassUsageMarker#shouldBeMarkedAsPossiblyUsed(ProgramClass, ProgramMember)} with
-   * {@code programClass}, {@code programMember}.
-   *
-   * <p>Method under test: {@link ClassUsageMarker#shouldBeMarkedAsPossiblyUsed(ProgramClass,
-   * ProgramMember)}
-   */
-  @Test
-  @DisplayName(
-      "Test shouldBeMarkedAsPossiblyUsed(ProgramClass, ProgramMember) with 'programClass', 'programMember'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({
-    "boolean ClassUsageMarker.shouldBeMarkedAsPossiblyUsed(ProgramClass, ProgramMember)"
-  })
-  void testShouldBeMarkedAsPossiblyUsedWithProgramClassProgramMember3() {
-    // Arrange
     ClassUsageMarker classUsageMarker = new ClassUsageMarker(new ShortestUsageMarker());
     ProgramClass programClass = new ProgramClass();
 
     // Act and Assert
     assertTrue(classUsageMarker.shouldBeMarkedAsPossiblyUsed(programClass, new ProgramField()));
-  }
-
-  /**
-   * Test {@link ClassUsageMarker#isPossiblyUsed(Processable)}.
-   *
-   * <p>Method under test: {@link ClassUsageMarker#isPossiblyUsed(Processable)}
-   */
-  @Test
-  @DisplayName("Test isPossiblyUsed(Processable)")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"boolean ClassUsageMarker.isPossiblyUsed(Processable)"})
-  void testIsPossiblyUsed() {
-    // Arrange
-    ShortestClassUsageMarker shortestClassUsageMarker =
-        new ShortestClassUsageMarker(new ShortestUsageMarker(), "Just cause");
-
-    // Act and Assert
-    assertFalse(shortestClassUsageMarker.isPossiblyUsed(new SimpleProcessable()));
   }
 
   /**

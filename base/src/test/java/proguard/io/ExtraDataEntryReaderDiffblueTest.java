@@ -13,9 +13,11 @@ import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import com.diffblue.cover.annotations.ManagedByDiffblue;
 import com.diffblue.cover.annotations.MethodsUnderTest;
 import java.io.IOException;
+import java.util.HashSet;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -324,113 +326,78 @@ class ExtraDataEntryReaderDiffblueTest {
   /**
    * Test {@link ExtraDataEntryReader#read(DataEntry)}.
    *
+   * <ul>
+   *   <li>Given {@link HashSet#HashSet()} add {@code 42}.
+   * </ul>
+   *
    * <p>Method under test: {@link ExtraDataEntryReader#read(DataEntry)}
    */
   @Test
-  @DisplayName("Test read(DataEntry)")
+  @DisplayName("Test read(DataEntry); given HashSet() add '42'")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"void ExtraDataEntryReader.read(DataEntry)"})
-  void testRead() throws IOException {
+  void testRead_givenHashSetAdd42() throws IOException {
     // Arrange
+    HashSet<String> stringSet = new HashSet<>();
+    stringSet.add("42");
+    stringSet.add("foo");
+
+    ExtraDataEntryNameMap extraEntryNameMap = mock(ExtraDataEntryNameMap.class);
+    when(extraEntryNameMap.getDefaultExtraDataEntryNames()).thenReturn(new HashSet<>());
+    when(extraEntryNameMap.getExtraDataEntryNames(Mockito.<String>any())).thenReturn(stringSet);
+
     DataEntryReader dataEntryReader = mock(DataEntryReader.class);
     doThrow(new IOException()).when(dataEntryReader).read(Mockito.<DataEntry>any());
+
     ExtraDataEntryReader extraDataEntryReader =
-        new ExtraDataEntryReader(new ExtraDataEntryNameMap(), dataEntryReader);
+        new ExtraDataEntryReader(extraEntryNameMap, dataEntryReader);
     Class<Object> clazz = Object.class;
     DummyDataEntry dataEntry = new DummyDataEntry(new ClassPathDataEntry(clazz), "Name", 3L, true);
 
     // Act and Assert
     assertThrows(IOException.class, () -> extraDataEntryReader.read(dataEntry));
     verify(dataEntryReader).read(isA(DataEntry.class));
+    verify(extraEntryNameMap).getDefaultExtraDataEntryNames();
+    verify(extraEntryNameMap).getExtraDataEntryNames("Name");
   }
 
   /**
    * Test {@link ExtraDataEntryReader#read(DataEntry)}.
    *
    * <ul>
-   *   <li>Given {@link DataEntryReader} {@link DataEntryReader#read(DataEntry)} does nothing.
-   *   <li>When {@code Object}.
-   *   <li>Then calls {@link DataEntryReader#read(DataEntry)}.
+   *   <li>Given {@link HashSet#HashSet()} add {@code foo}.
+   *   <li>Then calls {@link ExtraDataEntryNameMap#getDefaultExtraDataEntryNames()}.
    * </ul>
    *
    * <p>Method under test: {@link ExtraDataEntryReader#read(DataEntry)}
    */
   @Test
   @DisplayName(
-      "Test read(DataEntry); given DataEntryReader read(DataEntry) does nothing; when 'java.lang.Object'; then calls read(DataEntry)")
+      "Test read(DataEntry); given HashSet() add 'foo'; then calls getDefaultExtraDataEntryNames()")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"void ExtraDataEntryReader.read(DataEntry)"})
-  void testRead_givenDataEntryReaderReadDoesNothing_whenJavaLangObject_thenCallsRead()
-      throws IOException {
+  void testRead_givenHashSetAddFoo_thenCallsGetDefaultExtraDataEntryNames() throws IOException {
     // Arrange
-    DataEntryReader dataEntryReader = mock(DataEntryReader.class);
-    doNothing().when(dataEntryReader).read(Mockito.<DataEntry>any());
-    ExtraDataEntryReader extraDataEntryReader =
-        new ExtraDataEntryReader("Extra Entry Name", dataEntryReader);
-    Class<Object> clazz = Object.class;
+    HashSet<String> stringSet = new HashSet<>();
+    stringSet.add("foo");
 
-    // Act
-    extraDataEntryReader.read(new ClassPathDataEntry(clazz));
+    ExtraDataEntryNameMap extraEntryNameMap = mock(ExtraDataEntryNameMap.class);
+    when(extraEntryNameMap.getDefaultExtraDataEntryNames()).thenReturn(new HashSet<>());
+    when(extraEntryNameMap.getExtraDataEntryNames(Mockito.<String>any())).thenReturn(stringSet);
 
-    // Assert
-    verify(dataEntryReader, atLeast(1)).read(Mockito.<DataEntry>any());
-  }
-
-  /**
-   * Test {@link ExtraDataEntryReader#read(DataEntry)}.
-   *
-   * <ul>
-   *   <li>Given {@link ExtraDataEntryReader#ExtraDataEntryReader(String, DataEntryReader)} with
-   *       {@code Extra Entry Name} and {@link DataEntryReader}.
-   * </ul>
-   *
-   * <p>Method under test: {@link ExtraDataEntryReader#read(DataEntry)}
-   */
-  @Test
-  @DisplayName(
-      "Test read(DataEntry); given ExtraDataEntryReader(String, DataEntryReader) with 'Extra Entry Name' and DataEntryReader")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"void ExtraDataEntryReader.read(DataEntry)"})
-  void testRead_givenExtraDataEntryReaderWithExtraEntryNameAndDataEntryReader() throws IOException {
-    // Arrange
     DataEntryReader dataEntryReader = mock(DataEntryReader.class);
     doThrow(new IOException()).when(dataEntryReader).read(Mockito.<DataEntry>any());
+
     ExtraDataEntryReader extraDataEntryReader =
-        new ExtraDataEntryReader("Extra Entry Name", dataEntryReader);
+        new ExtraDataEntryReader(extraEntryNameMap, dataEntryReader);
     Class<Object> clazz = Object.class;
 
     // Act and Assert
     assertThrows(IOException.class, () -> extraDataEntryReader.read(new ClassPathDataEntry(clazz)));
     verify(dataEntryReader).read(isA(DataEntry.class));
-  }
-
-  /**
-   * Test {@link ExtraDataEntryReader#read(DataEntry)}.
-   *
-   * <ul>
-   *   <li>Then throw {@link IOException}.
-   * </ul>
-   *
-   * <p>Method under test: {@link ExtraDataEntryReader#read(DataEntry)}
-   */
-  @Test
-  @DisplayName("Test read(DataEntry); then throw IOException")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"void ExtraDataEntryReader.read(DataEntry)"})
-  void testRead_thenThrowIOException() throws IOException {
-    // Arrange
-    DataEntryReader dataEntryReader = mock(DataEntryReader.class);
-    doThrow(new IOException()).when(dataEntryReader).read(Mockito.<DataEntry>any());
-    ExtraDataEntryReader extraDataEntryReader =
-        new ExtraDataEntryReader(new ExtraDataEntryNameMap(), dataEntryReader);
-    Class<Object> clazz = Object.class;
-
-    // Act and Assert
-    assertThrows(IOException.class, () -> extraDataEntryReader.read(new ClassPathDataEntry(clazz)));
-    verify(dataEntryReader).read(isA(DataEntry.class));
+    verify(extraEntryNameMap).getDefaultExtraDataEntryNames();
+    verify(extraEntryNameMap).getExtraDataEntryNames("java/lang/Object.class");
   }
 }

@@ -81,23 +81,4 @@ class ClassNameAdapterFunctionDiffblueTest {
     // Arrange, Act and Assert
     assertNull(new ClassNameAdapterFunction(new ClassPool()).transform("foo.txt"));
   }
-
-  /**
-   * Test {@link ClassNameAdapterFunction#transform(String)}.
-   *
-   * <ul>
-   *   <li>Then return {@code null}.
-   * </ul>
-   *
-   * <p>Method under test: {@link ClassNameAdapterFunction#transform(String)}
-   */
-  @Test
-  @DisplayName("Test transform(String); then return 'null'")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"String ClassNameAdapterFunction.transform(String)"})
-  void testTransform_thenReturnNull() {
-    // Arrange, Act and Assert
-    assertNull(new ClassNameAdapterFunction(new ClassPool()).transform("foo.txt"));
-  }
 }

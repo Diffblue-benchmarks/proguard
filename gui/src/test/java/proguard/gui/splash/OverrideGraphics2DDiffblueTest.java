@@ -35,8 +35,8 @@ import java.awt.Stroke;
 import java.awt.font.FontRenderContext;
 import java.awt.font.GlyphVector;
 import java.awt.geom.AffineTransform;
-import java.awt.geom.Arc2D;
-import java.awt.geom.Rectangle2D;
+import java.awt.geom.CubicCurve2D;
+import java.awt.geom.CubicCurve2D.Float;
 import java.awt.image.BufferedImage;
 import java.awt.image.BufferedImageOp;
 import java.awt.image.ColorConvertOp;
@@ -49,7 +49,6 @@ import java.io.UnsupportedEncodingException;
 import java.text.AttributedCharacterIterator;
 import java.util.HashMap;
 import java.util.Map;
-import javax.swing.plaf.ColorUIResource;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -273,6 +272,33 @@ class OverrideGraphics2DDiffblueTest {
    * Test {@link OverrideGraphics2D#setOverrideXORMode(Color)}.
    *
    * <ul>
+   *   <li>Given {@link Graphics2D} {@link Graphics2D#setXORMode(Color)} does nothing.
+   *   <li>Then calls {@link Graphics2D#setXORMode(Color)}.
+   * </ul>
+   *
+   * <p>Method under test: {@link OverrideGraphics2D#setOverrideXORMode(Color)}
+   */
+  @Test
+  @DisplayName(
+      "Test setOverrideXORMode(Color); given Graphics2D setXORMode(Color) does nothing; then calls setXORMode(Color)")
+  @Tag("ContributionFromDiffblue")
+  @ManagedByDiffblue
+  @MethodsUnderTest({"void OverrideGraphics2D.setOverrideXORMode(Color)"})
+  void testSetOverrideXORMode_givenGraphics2DSetXORModeDoesNothing_thenCallsSetXORMode() {
+    // Arrange
+    doNothing().when(graphics2D).setXORMode(Mockito.<Color>any());
+
+    // Act
+    overrideGraphics2D.setOverrideXORMode(Color.getColor("foo", 1));
+
+    // Assert
+    verify(graphics2D).setXORMode(isA(Color.class));
+  }
+
+  /**
+   * Test {@link OverrideGraphics2D#setOverrideXORMode(Color)}.
+   *
+   * <ul>
    *   <li>Then calls {@link Graphics2D#setPaintMode()}.
    * </ul>
    *
@@ -292,59 +318,6 @@ class OverrideGraphics2DDiffblueTest {
 
     // Assert
     verify(graphics2D).setPaintMode();
-  }
-
-  /**
-   * Test {@link OverrideGraphics2D#setOverrideXORMode(Color)}.
-   *
-   * <ul>
-   *   <li>When Color {@code foo} is one.
-   *   <li>Then calls {@link Graphics2D#setXORMode(Color)}.
-   * </ul>
-   *
-   * <p>Method under test: {@link OverrideGraphics2D#setOverrideXORMode(Color)}
-   */
-  @Test
-  @DisplayName(
-      "Test setOverrideXORMode(Color); when Color 'foo' is one; then calls setXORMode(Color)")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"void OverrideGraphics2D.setOverrideXORMode(Color)"})
-  void testSetOverrideXORMode_whenColorFooIsOne_thenCallsSetXORMode() {
-    // Arrange
-    doNothing().when(graphics2D).setXORMode(Mockito.<Color>any());
-
-    // Act
-    overrideGraphics2D.setOverrideXORMode(Color.getColor("foo", 1));
-
-    // Assert
-    verify(graphics2D).setXORMode(isA(Color.class));
-  }
-
-  /**
-   * Test {@link OverrideGraphics2D#setOverrideXORMode(Color)}.
-   *
-   * <ul>
-   *   <li>When {@link ColorUIResource#ColorUIResource(int, int, int)} with one and one and zero.
-   * </ul>
-   *
-   * <p>Method under test: {@link OverrideGraphics2D#setOverrideXORMode(Color)}
-   */
-  @Test
-  @DisplayName(
-      "Test setOverrideXORMode(Color); when ColorUIResource(int, int, int) with one and one and zero")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"void OverrideGraphics2D.setOverrideXORMode(Color)"})
-  void testSetOverrideXORMode_whenColorUIResourceWithOneAndOneAndZero() {
-    // Arrange
-    doNothing().when(graphics2D).setXORMode(Mockito.<Color>any());
-
-    // Act
-    overrideGraphics2D.setOverrideXORMode(new ColorUIResource(1, 1, 0));
-
-    // Assert
-    verify(graphics2D).setXORMode(isA(Color.class));
   }
 
   /**
@@ -583,14 +556,45 @@ class OverrideGraphics2DDiffblueTest {
   /**
    * Test {@link OverrideGraphics2D#copyArea(int, int, int, int, int, int)}.
    *
+   * <ul>
+   *   <li>When minus one.
+   * </ul>
+   *
    * <p>Method under test: {@link OverrideGraphics2D#copyArea(int, int, int, int, int, int)}
    */
   @Test
-  @DisplayName("Test copyArea(int, int, int, int, int, int)")
+  @DisplayName("Test copyArea(int, int, int, int, int, int); when minus one")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"void OverrideGraphics2D.copyArea(int, int, int, int, int, int)"})
-  void testCopyArea() {
+  void testCopyArea_whenMinusOne() {
+    // Arrange
+    doNothing()
+        .when(graphics2D)
+        .copyArea(anyInt(), anyInt(), anyInt(), anyInt(), anyInt(), anyInt());
+
+    // Act
+    overrideGraphics2D.copyArea(-1, 3, -1, 0, 1, 1);
+
+    // Assert
+    verify(graphics2D).copyArea(-1, 3, -1, 0, 1, 1);
+  }
+
+  /**
+   * Test {@link OverrideGraphics2D#copyArea(int, int, int, int, int, int)}.
+   *
+   * <ul>
+   *   <li>When two.
+   * </ul>
+   *
+   * <p>Method under test: {@link OverrideGraphics2D#copyArea(int, int, int, int, int, int)}
+   */
+  @Test
+  @DisplayName("Test copyArea(int, int, int, int, int, int); when two")
+  @Tag("ContributionFromDiffblue")
+  @ManagedByDiffblue
+  @MethodsUnderTest({"void OverrideGraphics2D.copyArea(int, int, int, int, int, int)"})
+  void testCopyArea_whenTwo() {
     // Arrange
     doNothing()
         .when(graphics2D)
@@ -601,6 +605,33 @@ class OverrideGraphics2DDiffblueTest {
 
     // Assert
     verify(graphics2D).copyArea(2, 3, 1, 1, 1, 1);
+  }
+
+  /**
+   * Test {@link OverrideGraphics2D#copyArea(int, int, int, int, int, int)}.
+   *
+   * <ul>
+   *   <li>When two.
+   * </ul>
+   *
+   * <p>Method under test: {@link OverrideGraphics2D#copyArea(int, int, int, int, int, int)}
+   */
+  @Test
+  @DisplayName("Test copyArea(int, int, int, int, int, int); when two")
+  @Tag("ContributionFromDiffblue")
+  @ManagedByDiffblue
+  @MethodsUnderTest({"void OverrideGraphics2D.copyArea(int, int, int, int, int, int)"})
+  void testCopyArea_whenTwo2() {
+    // Arrange
+    doNothing()
+        .when(graphics2D)
+        .copyArea(anyInt(), anyInt(), anyInt(), anyInt(), anyInt(), anyInt());
+
+    // Act
+    overrideGraphics2D.copyArea(2, 3, -1, 0, 1, 1);
+
+    // Assert
+    verify(graphics2D).copyArea(2, 3, -1, 0, 1, 1);
   }
 
   /**
@@ -627,46 +658,14 @@ class OverrideGraphics2DDiffblueTest {
   /**
    * Test {@link OverrideGraphics2D#draw(Shape)}.
    *
-   * <ul>
-   *   <li>When {@link Arc2D.Double#Double(double, double, double, double, double, double, int)}
-   *       with {@code -0.5} and ten and ten and ten and ten and ten and one.
-   * </ul>
-   *
    * <p>Method under test: {@link OverrideGraphics2D#draw(Shape)}
    */
   @Test
-  @DisplayName(
-      "Test draw(Shape); when Double(double, double, double, double, double, double, int) with '-0.5' and ten and ten and ten and ten and ten and one")
+  @DisplayName("Test draw(Shape)")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"void OverrideGraphics2D.draw(Shape)"})
-  void testDraw_whenDoubleWith05AndTenAndTenAndTenAndTenAndTenAndOne() {
-    // Arrange
-    doNothing().when(graphics2D).draw(Mockito.<Shape>any());
-    Arc2D.Double s = new Arc2D.Double(-0.5d, 10.0d, 10.0d, 10.0d, 10.0d, 10.0d, 1);
-
-    // Act
-    overrideGraphics2D.draw(s);
-
-    // Assert
-    verify(graphics2D).draw(isA(Shape.class));
-  }
-
-  /**
-   * Test {@link OverrideGraphics2D#draw(Shape)}.
-   *
-   * <ul>
-   *   <li>When {@link Polygon#Polygon()}.
-   * </ul>
-   *
-   * <p>Method under test: {@link OverrideGraphics2D#draw(Shape)}
-   */
-  @Test
-  @DisplayName("Test draw(Shape); when Polygon()")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"void OverrideGraphics2D.draw(Shape)"})
-  void testDraw_whenPolygon() {
+  void testDraw() {
     // Arrange
     doNothing().when(graphics2D).draw(Mockito.<Shape>any());
 
@@ -724,14 +723,76 @@ class OverrideGraphics2DDiffblueTest {
   /**
    * Test {@link OverrideGraphics2D#drawBytes(byte[], int, int, int, int)}.
    *
+   * <ul>
+   *   <li>When array of {@code byte} with minus one and {@code X}.
+   * </ul>
+   *
    * <p>Method under test: {@link OverrideGraphics2D#drawBytes(byte[], int, int, int, int)}
    */
   @Test
-  @DisplayName("Test drawBytes(byte[], int, int, int, int)")
+  @DisplayName(
+      "Test drawBytes(byte[], int, int, int, int); when array of byte with minus one and 'X'")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"void OverrideGraphics2D.drawBytes(byte[], int, int, int, int)"})
-  void testDrawBytes() throws UnsupportedEncodingException {
+  void testDrawBytes_whenArrayOfByteWithMinusOneAndX() {
+    // Arrange
+    doNothing()
+        .when(graphics2D)
+        .drawBytes(Mockito.<byte[]>any(), anyInt(), anyInt(), anyInt(), anyInt());
+
+    // Act
+    overrideGraphics2D.drawBytes(
+        new byte[] {-1, 'X', 'A', 'X', Byte.MAX_VALUE, 'X', 'A', 'X'}, 2, 3, 2, 3);
+
+    // Assert
+    verify(graphics2D).drawBytes(isA(byte[].class), eq(2), eq(3), eq(2), eq(3));
+  }
+
+  /**
+   * Test {@link OverrideGraphics2D#drawBytes(byte[], int, int, int, int)}.
+   *
+   * <ul>
+   *   <li>When array of {@code byte} with minus one and zero.
+   * </ul>
+   *
+   * <p>Method under test: {@link OverrideGraphics2D#drawBytes(byte[], int, int, int, int)}
+   */
+  @Test
+  @DisplayName(
+      "Test drawBytes(byte[], int, int, int, int); when array of byte with minus one and zero")
+  @Tag("ContributionFromDiffblue")
+  @ManagedByDiffblue
+  @MethodsUnderTest({"void OverrideGraphics2D.drawBytes(byte[], int, int, int, int)"})
+  void testDrawBytes_whenArrayOfByteWithMinusOneAndZero() {
+    // Arrange
+    doNothing()
+        .when(graphics2D)
+        .drawBytes(Mockito.<byte[]>any(), anyInt(), anyInt(), anyInt(), anyInt());
+
+    // Act
+    overrideGraphics2D.drawBytes(
+        new byte[] {-1, 0, 'A', 'X', Byte.MAX_VALUE, 'X', 'A', 'X'}, 2, 3, 2, 3);
+
+    // Assert
+    verify(graphics2D).drawBytes(isA(byte[].class), eq(2), eq(3), eq(2), eq(3));
+  }
+
+  /**
+   * Test {@link OverrideGraphics2D#drawBytes(byte[], int, int, int, int)}.
+   *
+   * <ul>
+   *   <li>When {@code AXAXAXAX} Bytes is {@code UTF-8}.
+   * </ul>
+   *
+   * <p>Method under test: {@link OverrideGraphics2D#drawBytes(byte[], int, int, int, int)}
+   */
+  @Test
+  @DisplayName("Test drawBytes(byte[], int, int, int, int); when 'AXAXAXAX' Bytes is 'UTF-8'")
+  @Tag("ContributionFromDiffblue")
+  @ManagedByDiffblue
+  @MethodsUnderTest({"void OverrideGraphics2D.drawBytes(byte[], int, int, int, int)"})
+  void testDrawBytes_whenAxaxaxaxBytesIsUtf8() throws UnsupportedEncodingException {
     // Arrange
     doNothing()
         .when(graphics2D)
@@ -1473,14 +1534,68 @@ class OverrideGraphics2DDiffblueTest {
   /**
    * Test {@link OverrideGraphics2D#drawOval(int, int, int, int)}.
    *
+   * <ul>
+   *   <li>When minus one.
+   * </ul>
+   *
    * <p>Method under test: {@link OverrideGraphics2D#drawOval(int, int, int, int)}
    */
   @Test
-  @DisplayName("Test drawOval(int, int, int, int)")
+  @DisplayName("Test drawOval(int, int, int, int); when minus one")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"void OverrideGraphics2D.drawOval(int, int, int, int)"})
-  void testDrawOval() {
+  void testDrawOval_whenMinusOne() {
+    // Arrange
+    doNothing().when(graphics2D).drawOval(anyInt(), anyInt(), anyInt(), anyInt());
+
+    // Act
+    overrideGraphics2D.drawOval(-1, 3, 2, 1);
+
+    // Assert
+    verify(graphics2D).drawOval(-1, 3, 2, 1);
+  }
+
+  /**
+   * Test {@link OverrideGraphics2D#drawOval(int, int, int, int)}.
+   *
+   * <ul>
+   *   <li>When minus one.
+   * </ul>
+   *
+   * <p>Method under test: {@link OverrideGraphics2D#drawOval(int, int, int, int)}
+   */
+  @Test
+  @DisplayName("Test drawOval(int, int, int, int); when minus one")
+  @Tag("ContributionFromDiffblue")
+  @ManagedByDiffblue
+  @MethodsUnderTest({"void OverrideGraphics2D.drawOval(int, int, int, int)"})
+  void testDrawOval_whenMinusOne2() {
+    // Arrange
+    doNothing().when(graphics2D).drawOval(anyInt(), anyInt(), anyInt(), anyInt());
+
+    // Act
+    overrideGraphics2D.drawOval(-1, 3, 3, 1);
+
+    // Assert
+    verify(graphics2D).drawOval(-1, 3, 3, 1);
+  }
+
+  /**
+   * Test {@link OverrideGraphics2D#drawOval(int, int, int, int)}.
+   *
+   * <ul>
+   *   <li>When two.
+   * </ul>
+   *
+   * <p>Method under test: {@link OverrideGraphics2D#drawOval(int, int, int, int)}
+   */
+  @Test
+  @DisplayName("Test drawOval(int, int, int, int); when two")
+  @Tag("ContributionFromDiffblue")
+  @ManagedByDiffblue
+  @MethodsUnderTest({"void OverrideGraphics2D.drawOval(int, int, int, int)"})
+  void testDrawOval_whenTwo() {
     // Arrange
     doNothing().when(graphics2D).drawOval(anyInt(), anyInt(), anyInt(), anyInt());
 
@@ -1537,19 +1652,75 @@ class OverrideGraphics2DDiffblueTest {
   /**
    * Test {@link OverrideGraphics2D#drawPolyline(int[], int[], int)}.
    *
+   * <ul>
+   *   <li>When array of {@code int} with one and minus one.
+   * </ul>
+   *
    * <p>Method under test: {@link OverrideGraphics2D#drawPolyline(int[], int[], int)}
    */
   @Test
-  @DisplayName("Test drawPolyline(int[], int[], int)")
+  @DisplayName("Test drawPolyline(int[], int[], int); when array of int with one and minus one")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"void OverrideGraphics2D.drawPolyline(int[], int[], int)"})
-  void testDrawPolyline() {
+  void testDrawPolyline_whenArrayOfIntWithOneAndMinusOne() {
     // Arrange
     doNothing().when(graphics2D).drawPolyline(Mockito.<int[]>any(), Mockito.<int[]>any(), anyInt());
 
     // Act
     overrideGraphics2D.drawPolyline(new int[] {1, -1, 1, -1}, new int[] {1, -1, 1, -1}, 1);
+
+    // Assert
+    verify(graphics2D).drawPolyline(isA(int[].class), isA(int[].class), eq(1));
+  }
+
+  /**
+   * Test {@link OverrideGraphics2D#drawPolyline(int[], int[], int)}.
+   *
+   * <ul>
+   *   <li>When array of {@code int} with one and zero.
+   * </ul>
+   *
+   * <p>Method under test: {@link OverrideGraphics2D#drawPolyline(int[], int[], int)}
+   */
+  @Test
+  @DisplayName("Test drawPolyline(int[], int[], int); when array of int with one and zero")
+  @Tag("ContributionFromDiffblue")
+  @ManagedByDiffblue
+  @MethodsUnderTest({"void OverrideGraphics2D.drawPolyline(int[], int[], int)"})
+  void testDrawPolyline_whenArrayOfIntWithOneAndZero() {
+    // Arrange
+    doNothing().when(graphics2D).drawPolyline(Mockito.<int[]>any(), Mockito.<int[]>any(), anyInt());
+
+    // Act
+    overrideGraphics2D.drawPolyline(
+        new int[] {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0}, new int[] {1, -1, 1, -1}, 1);
+
+    // Assert
+    verify(graphics2D).drawPolyline(isA(int[].class), isA(int[].class), eq(1));
+  }
+
+  /**
+   * Test {@link OverrideGraphics2D#drawPolyline(int[], int[], int)}.
+   *
+   * <ul>
+   *   <li>When array of {@code int} with one and zero.
+   * </ul>
+   *
+   * <p>Method under test: {@link OverrideGraphics2D#drawPolyline(int[], int[], int)}
+   */
+  @Test
+  @DisplayName("Test drawPolyline(int[], int[], int); when array of int with one and zero")
+  @Tag("ContributionFromDiffblue")
+  @ManagedByDiffblue
+  @MethodsUnderTest({"void OverrideGraphics2D.drawPolyline(int[], int[], int)"})
+  void testDrawPolyline_whenArrayOfIntWithOneAndZero2() {
+    // Arrange
+    doNothing().when(graphics2D).drawPolyline(Mockito.<int[]>any(), Mockito.<int[]>any(), anyInt());
+
+    // Act
+    overrideGraphics2D.drawPolyline(
+        new int[] {1, -1, 1, -1}, new int[] {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0}, 1);
 
     // Assert
     verify(graphics2D).drawPolyline(isA(int[].class), isA(int[].class), eq(1));
@@ -1580,8 +1751,8 @@ class OverrideGraphics2DDiffblueTest {
    * Test {@link OverrideGraphics2D#drawRenderableImage(RenderableImage, AffineTransform)}.
    *
    * <ul>
-   *   <li>Given {@code 42}.
-   *   <li>When {@link ParameterBlock#ParameterBlock()} Source {@code 42} is one.
+   *   <li>Given {@code A}.
+   *   <li>When {@link ParameterBlock#ParameterBlock()} add {@code A}.
    * </ul>
    *
    * <p>Method under test: {@link OverrideGraphics2D#drawRenderableImage(RenderableImage,
@@ -1589,20 +1760,20 @@ class OverrideGraphics2DDiffblueTest {
    */
   @Test
   @DisplayName(
-      "Test drawRenderableImage(RenderableImage, AffineTransform); given '42'; when ParameterBlock() Source '42' is one")
+      "Test drawRenderableImage(RenderableImage, AffineTransform); given 'A'; when ParameterBlock() add 'A'")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({
     "void OverrideGraphics2D.drawRenderableImage(RenderableImage, AffineTransform)"
   })
-  void testDrawRenderableImage_given42_whenParameterBlockSource42IsOne() {
+  void testDrawRenderableImage_givenA_whenParameterBlockAddA() {
     // Arrange
     doNothing()
         .when(graphics2D)
         .drawRenderableImage(Mockito.<RenderableImage>any(), Mockito.<AffineTransform>any());
 
     ParameterBlock parameterBlock = new ParameterBlock();
-    parameterBlock.setSource("42", 1);
+    parameterBlock.add((byte) 'A');
     RenderableImageOp img = new RenderableImageOp(null, parameterBlock);
 
     // Act
@@ -1671,14 +1842,45 @@ class OverrideGraphics2DDiffblueTest {
   /**
    * Test {@link OverrideGraphics2D#drawRoundRect(int, int, int, int, int, int)}.
    *
+   * <ul>
+   *   <li>When {@link Integer#MIN_VALUE}.
+   * </ul>
+   *
    * <p>Method under test: {@link OverrideGraphics2D#drawRoundRect(int, int, int, int, int, int)}
    */
   @Test
-  @DisplayName("Test drawRoundRect(int, int, int, int, int, int)")
+  @DisplayName("Test drawRoundRect(int, int, int, int, int, int); when MIN_VALUE")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"void OverrideGraphics2D.drawRoundRect(int, int, int, int, int, int)"})
-  void testDrawRoundRect() {
+  void testDrawRoundRect_whenMin_value() {
+    // Arrange
+    doNothing()
+        .when(graphics2D)
+        .drawRoundRect(anyInt(), anyInt(), anyInt(), anyInt(), anyInt(), anyInt());
+
+    // Act
+    overrideGraphics2D.drawRoundRect(Integer.MIN_VALUE, 3, -1, 1, 1, 1);
+
+    // Assert
+    verify(graphics2D).drawRoundRect(-2147483648, 3, -1, 1, 1, 1);
+  }
+
+  /**
+   * Test {@link OverrideGraphics2D#drawRoundRect(int, int, int, int, int, int)}.
+   *
+   * <ul>
+   *   <li>When two.
+   * </ul>
+   *
+   * <p>Method under test: {@link OverrideGraphics2D#drawRoundRect(int, int, int, int, int, int)}
+   */
+  @Test
+  @DisplayName("Test drawRoundRect(int, int, int, int, int, int); when two")
+  @Tag("ContributionFromDiffblue")
+  @ManagedByDiffblue
+  @MethodsUnderTest({"void OverrideGraphics2D.drawRoundRect(int, int, int, int, int, int)"})
+  void testDrawRoundRect_whenTwo() {
     // Arrange
     doNothing()
         .when(graphics2D)
@@ -1813,14 +2015,43 @@ class OverrideGraphics2DDiffblueTest {
   /**
    * Test {@link OverrideGraphics2D#fill3DRect(int, int, int, int, boolean)}.
    *
+   * <ul>
+   *   <li>When {@link Integer#MIN_VALUE}.
+   * </ul>
+   *
    * <p>Method under test: {@link OverrideGraphics2D#fill3DRect(int, int, int, int, boolean)}
    */
   @Test
-  @DisplayName("Test fill3DRect(int, int, int, int, boolean)")
+  @DisplayName("Test fill3DRect(int, int, int, int, boolean); when MIN_VALUE")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"void OverrideGraphics2D.fill3DRect(int, int, int, int, boolean)"})
-  void testFill3DRect() {
+  void testFill3DRect_whenMin_value() {
+    // Arrange
+    doNothing().when(graphics2D).fill3DRect(anyInt(), anyInt(), anyInt(), anyInt(), anyBoolean());
+
+    // Act
+    overrideGraphics2D.fill3DRect(2, Integer.MIN_VALUE, -1, 1, true);
+
+    // Assert
+    verify(graphics2D).fill3DRect(2, -2147483648, -1, 1, true);
+  }
+
+  /**
+   * Test {@link OverrideGraphics2D#fill3DRect(int, int, int, int, boolean)}.
+   *
+   * <ul>
+   *   <li>When three.
+   * </ul>
+   *
+   * <p>Method under test: {@link OverrideGraphics2D#fill3DRect(int, int, int, int, boolean)}
+   */
+  @Test
+  @DisplayName("Test fill3DRect(int, int, int, int, boolean); when three")
+  @Tag("ContributionFromDiffblue")
+  @ManagedByDiffblue
+  @MethodsUnderTest({"void OverrideGraphics2D.fill3DRect(int, int, int, int, boolean)"})
+  void testFill3DRect_whenThree() {
     // Arrange
     doNothing().when(graphics2D).fill3DRect(anyInt(), anyInt(), anyInt(), anyInt(), anyBoolean());
 
@@ -1942,72 +2173,14 @@ class OverrideGraphics2DDiffblueTest {
   /**
    * Test {@link OverrideGraphics2D#fillRoundRect(int, int, int, int, int, int)}.
    *
-   * <ul>
-   *   <li>When minus one.
-   * </ul>
-   *
    * <p>Method under test: {@link OverrideGraphics2D#fillRoundRect(int, int, int, int, int, int)}
    */
   @Test
-  @DisplayName("Test fillRoundRect(int, int, int, int, int, int); when minus one")
+  @DisplayName("Test fillRoundRect(int, int, int, int, int, int)")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"void OverrideGraphics2D.fillRoundRect(int, int, int, int, int, int)"})
-  void testFillRoundRect_whenMinusOne() {
-    // Arrange
-    doNothing()
-        .when(graphics2D)
-        .fillRoundRect(anyInt(), anyInt(), anyInt(), anyInt(), anyInt(), anyInt());
-
-    // Act
-    overrideGraphics2D.fillRoundRect(-1, 3, 2, 1, 1, 1);
-
-    // Assert
-    verify(graphics2D).fillRoundRect(-1, 3, 2, 1, 1, 1);
-  }
-
-  /**
-   * Test {@link OverrideGraphics2D#fillRoundRect(int, int, int, int, int, int)}.
-   *
-   * <ul>
-   *   <li>When minus one.
-   * </ul>
-   *
-   * <p>Method under test: {@link OverrideGraphics2D#fillRoundRect(int, int, int, int, int, int)}
-   */
-  @Test
-  @DisplayName("Test fillRoundRect(int, int, int, int, int, int); when minus one")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"void OverrideGraphics2D.fillRoundRect(int, int, int, int, int, int)"})
-  void testFillRoundRect_whenMinusOne2() {
-    // Arrange
-    doNothing()
-        .when(graphics2D)
-        .fillRoundRect(anyInt(), anyInt(), anyInt(), anyInt(), anyInt(), anyInt());
-
-    // Act
-    overrideGraphics2D.fillRoundRect(-1, 3, 3, 1, 1, 1);
-
-    // Assert
-    verify(graphics2D).fillRoundRect(-1, 3, 3, 1, 1, 1);
-  }
-
-  /**
-   * Test {@link OverrideGraphics2D#fillRoundRect(int, int, int, int, int, int)}.
-   *
-   * <ul>
-   *   <li>When two.
-   * </ul>
-   *
-   * <p>Method under test: {@link OverrideGraphics2D#fillRoundRect(int, int, int, int, int, int)}
-   */
-  @Test
-  @DisplayName("Test fillRoundRect(int, int, int, int, int, int); when two")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"void OverrideGraphics2D.fillRoundRect(int, int, int, int, int, int)"})
-  void testFillRoundRect_whenTwo() {
+  void testFillRoundRect() {
     // Arrange
     doNothing()
         .when(graphics2D)
@@ -2075,58 +2248,59 @@ class OverrideGraphics2DDiffblueTest {
    * Test {@link OverrideGraphics2D#getClip()}.
    *
    * <ul>
-   *   <li>Then return {@link Arc2D.Double#Double(double, double, double, double, double, double,
-   *       int)} with {@code -0.5} and ten and ten and ten and ten and {@link Double#NaN} and one.
+   *   <li>Then return {@link CubicCurve2D.Float#Float(float, float, float, float, float, float,
+   *       float, float)} with {@code -0.5} and ten and ten and ten and {@code 0.5} and ten and ten
+   *       and ten.
    * </ul>
    *
    * <p>Method under test: {@link OverrideGraphics2D#getClip()}
    */
   @Test
   @DisplayName(
-      "Test getClip(); then return Double(double, double, double, double, double, double, int) with '-0.5' and ten and ten and ten and ten and NaN and one")
+      "Test getClip(); then return Float(float, float, float, float, float, float, float, float) with '-0.5' and ten and ten and ten and '0.5' and ten and ten and ten")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"Shape OverrideGraphics2D.getClip()"})
-  void testGetClip_thenReturnDoubleWith05AndTenAndTenAndTenAndTenAndNaNAndOne() {
+  void testGetClip_thenReturnFloatWith05AndTenAndTenAndTenAnd05AndTenAndTenAndTen() {
     // Arrange
-    Arc2D.Double resultDouble = new Arc2D.Double(-0.5d, 10.0d, 10.0d, 10.0d, 10.0d, Double.NaN, 1);
-    when(graphics2D.getClip()).thenReturn(resultDouble);
+    Float resultFloat = new Float(-0.5f, 10.0f, 10.0f, 10.0f, 0.5f, 10.0f, 10.0f, 10.0f);
+    when(graphics2D.getClip()).thenReturn(resultFloat);
 
     // Act
     Shape actualClip = overrideGraphics2D.getClip();
 
     // Assert
     verify(graphics2D).getClip();
-    assertSame(resultDouble, actualClip);
+    assertSame(resultFloat, actualClip);
   }
 
   /**
    * Test {@link OverrideGraphics2D#getClip()}.
    *
    * <ul>
-   *   <li>Then return {@link Arc2D.Double#Double(double, double, double, double, double, double,
-   *       int)} with ten and ten and ten and ten and ten and {@link Double#NaN} and one.
+   *   <li>Then return {@link CubicCurve2D.Float#Float(float, float, float, float, float, float,
+   *       float, float)} with ten and ten and ten and ten and {@code 0.5} and ten and ten and ten.
    * </ul>
    *
    * <p>Method under test: {@link OverrideGraphics2D#getClip()}
    */
   @Test
   @DisplayName(
-      "Test getClip(); then return Double(double, double, double, double, double, double, int) with ten and ten and ten and ten and ten and NaN and one")
+      "Test getClip(); then return Float(float, float, float, float, float, float, float, float) with ten and ten and ten and ten and '0.5' and ten and ten and ten")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"Shape OverrideGraphics2D.getClip()"})
-  void testGetClip_thenReturnDoubleWithTenAndTenAndTenAndTenAndTenAndNaNAndOne() {
+  void testGetClip_thenReturnFloatWithTenAndTenAndTenAndTenAnd05AndTenAndTenAndTen() {
     // Arrange
-    Arc2D.Double resultDouble = new Arc2D.Double(10.0d, 10.0d, 10.0d, 10.0d, 10.0d, Double.NaN, 1);
-    when(graphics2D.getClip()).thenReturn(resultDouble);
+    Float resultFloat = new Float(10.0f, 10.0f, 10.0f, 10.0f, 0.5f, 10.0f, 10.0f, 10.0f);
+    when(graphics2D.getClip()).thenReturn(resultFloat);
 
     // Act
     Shape actualClip = overrideGraphics2D.getClip();
 
     // Assert
     verify(graphics2D).getClip();
-    assertSame(resultDouble, actualClip);
+    assertSame(resultFloat, actualClip);
   }
 
   /**
@@ -2155,49 +2329,16 @@ class OverrideGraphics2DDiffblueTest {
   /**
    * Test {@link OverrideGraphics2D#getClipBounds(Rectangle)} with {@code Rectangle}.
    *
-   * <ul>
-   *   <li>Then return {@link Rectangle#Rectangle()}.
-   * </ul>
-   *
    * <p>Method under test: {@link OverrideGraphics2D#getClipBounds(Rectangle)}
    */
   @Test
-  @DisplayName("Test getClipBounds(Rectangle) with 'Rectangle'; then return Rectangle()")
+  @DisplayName("Test getClipBounds(Rectangle) with 'Rectangle'")
   @Tag("ContributionFromDiffblue")
   @ManagedByDiffblue
   @MethodsUnderTest({"Rectangle OverrideGraphics2D.getClipBounds(Rectangle)"})
-  void testGetClipBoundsWithRectangle_thenReturnRectangle() {
+  void testGetClipBoundsWithRectangle() {
     // Arrange
     Rectangle rectangle = new Rectangle();
-    when(graphics2D.getClipBounds(Mockito.<Rectangle>any())).thenReturn(rectangle);
-
-    // Act
-    Rectangle actualClipBounds = overrideGraphics2D.getClipBounds(new Rectangle());
-
-    // Assert
-    verify(graphics2D).getClipBounds(isA(Rectangle.class));
-    assertSame(rectangle, actualClipBounds);
-  }
-
-  /**
-   * Test {@link OverrideGraphics2D#getClipBounds(Rectangle)} with {@code Rectangle}.
-   *
-   * <ul>
-   *   <li>Then return {@link Rectangle#Rectangle(int, int)} with one and one.
-   * </ul>
-   *
-   * <p>Method under test: {@link OverrideGraphics2D#getClipBounds(Rectangle)}
-   */
-  @Test
-  @DisplayName(
-      "Test getClipBounds(Rectangle) with 'Rectangle'; then return Rectangle(int, int) with one and one")
-  @Tag("ContributionFromDiffblue")
-  @ManagedByDiffblue
-  @MethodsUnderTest({"Rectangle OverrideGraphics2D.getClipBounds(Rectangle)"})
-  void testGetClipBoundsWithRectangle_thenReturnRectangleWithOneAndOne() {
-    // Arrange
-    Rectangle rectangle = new Rectangle(1, 1);
-    rectangle.add((Rectangle2D) new Rectangle());
     when(graphics2D.getClipBounds(Mockito.<Rectangle>any())).thenReturn(rectangle);
 
     // Act

@@ -1,6 +1,8 @@
 package proguard.io;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.isA;
 import static org.mockito.Mockito.mock;
@@ -8,7 +10,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import com.diffblue.cover.annotations.ManagedByDiffblue;
 import com.diffblue.cover.annotations.MethodsUnderTest;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -190,5 +194,48 @@ class UniqueDataEntryWriterDiffblueTest {
 
     // Act and Assert
     assertFalse(uniqueDataEntryWriter.sameOutputStream(dataEntry1, new ClassPathDataEntry(clazz)));
+  }
+
+  /**
+   * Test {@link UniqueDataEntryWriter#createOutputStream(DataEntry)}.
+   *
+   * <ul>
+   *   <li>Then return {@link ByteArrayOutputStream#ByteArrayOutputStream()}.
+   * </ul>
+   *
+   * <p>Method under test: {@link UniqueDataEntryWriter#createOutputStream(DataEntry)}
+   */
+  @Test
+  @DisplayName("Test createOutputStream(DataEntry); then return ByteArrayOutputStream()")
+  @Tag("ContributionFromDiffblue")
+  @ManagedByDiffblue
+  @MethodsUnderTest({"OutputStream UniqueDataEntryWriter.createOutputStream(DataEntry)"})
+  void testCreateOutputStream_thenReturnByteArrayOutputStream() throws IOException {
+    // Arrange
+    CascadingDataEntryWriter dataEntryWriter = mock(CascadingDataEntryWriter.class);
+    when(dataEntryWriter.createOutputStream(Mockito.<DataEntry>any())).thenReturn(null);
+    UniqueDataEntryWriter dataEntryWriter1 = new UniqueDataEntryWriter(dataEntryWriter);
+
+    DataEntryWriter dataEntryWriter2 = mock(DataEntryWriter.class);
+    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+    when(dataEntryWriter2.createOutputStream(Mockito.<DataEntry>any()))
+        .thenReturn(byteArrayOutputStream);
+    UniqueDataEntryWriter dataEntryWriter23 = new UniqueDataEntryWriter(dataEntryWriter2);
+
+    CascadingDataEntryWriter dataEntryWriter3 =
+        new CascadingDataEntryWriter(dataEntryWriter1, dataEntryWriter23);
+    UniqueDataEntryWriter uniqueDataEntryWriter = new UniqueDataEntryWriter(dataEntryWriter3);
+    Class<Object> clazz = Object.class;
+
+    // Act
+    OutputStream actualCreateOutputStreamResult =
+        uniqueDataEntryWriter.createOutputStream(new ClassPathDataEntry(clazz));
+
+    // Assert
+    verify(dataEntryWriter).createOutputStream(isA(DataEntry.class));
+    verify(dataEntryWriter2).createOutputStream(isA(DataEntry.class));
+    assertSame(byteArrayOutputStream, actualCreateOutputStreamResult);
+    assertArrayEquals(
+        new byte[] {}, ((ByteArrayOutputStream) actualCreateOutputStreamResult).toByteArray());
   }
 }
