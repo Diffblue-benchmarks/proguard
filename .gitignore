@@ -8,3 +8,9 @@ local.properties
 docs/html
 .kotlin
 .DS_Store
+
+.diffblue/cache
+**.diffblue/cache
+**/.diffblue/cache
+**/**.diffblue/cache
+**/**/.diffblue/cache
